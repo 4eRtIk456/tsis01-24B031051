@@ -5,17 +5,26 @@
 config.php
 config.local.php
 *.local.php
+/config/config.php
+/config/config.local.php
+/config/config.provision.php
+/config/*.local.php
 *.pem
 *.key
 *.p12
 *.pfx
 *.sql.gz
 *.dump
+*.sql
+!database/schema.sql
+*.bak
+*.backup
 *.sqlite
 *.sqlite3
 *.db
 private-data/
 backups/
+secrets/
 # Development outputs (retain reviewed evidence under docs/evidence)
 node_modules/
 vendor/
