@@ -2,7 +2,7 @@
 id: 2
 date: 2026-12-06
 tool: GitHub Copilot
-model: "Copilot Fusion/Standart"
+model: "Copilot Fusion/Standard"
 stage: implementation
 ---
 
@@ -585,7 +585,7 @@ From the repository root, when PHP CLI is available: `php -S 127.0.0.1:8000 -t s
 
 ## Output used
 
-Copilot reported generating the initial PHP/HTML portfolio, shared localization/layout, EN/RU/KK dictionaries, CSS and JavaScript. The student must confirm the actual retained files and first-output commit.
+Copilot reported generating the initial PHP/HTML portfolio, shared localization/layout, EN/RU/KK dictionaries, CSS and JavaScript. The student retained the generated first implementation in commit `6e19745` and preserved its evidence in the subsequent commit `5b53f48` (student-supplied Git log).
 
 ## Problems found
 
@@ -593,9 +593,16 @@ The agent found outdated T2 content and permission records in the worktree; the 
 
 ## Changes made
 
-The agent reported correcting the source/checks and normalizing the asset path casing during generation. No post-exchange student changes are evidenced in this transcript. Record later changes separately after they happen.
+The agent reported correcting the source/checks and normalizing the asset path casing during generation. The student subsequently installed/located PHP and supplied a screenshot of the running initial page. The student reconciled T2 content and permissions in commit `5baeded`. These events occurred after the exchange; they do not retroactively turn its skipped PHP/browser checks into passes.
 
 ## Verification sources
 
-Supplied Copilot transcript above: reported JavaScript syntax, JSON parity (105 keys in three dictionaries), UTF-8, section/asset/alt checks, image byte comparison and static contrast checks. Tracked-diff whitespace check did not cover the untracked source files. PHP lint and live browser checks were not executed. Add actual first-output commit SHA, archive path and screenshots once verified locally; do not label any AC as fully passed from this evidence alone.
-- First usable implementation commit (SHA): 5b53f488d55b64e8
+Supplied Copilot transcript above: reported JavaScript syntax, JSON parity (105 keys in three dictionaries), UTF-8, section/asset/alt checks, image byte comparison and static contrast checks. Tracked-diff whitespace check did not cover the untracked source files. PHP lint and live browser checks were not executed. Do not label any AC as fully passed from this evidence alone.
+
+- `c4fd6f5` — `docs: prepare AI agent context and initial implementation prompt`.
+- `6e19745` — `feat: generate initial multilingual portfolio with AI` (**first implementation commit**, not the evidence commit).
+- `5b53f48` — `docs: preserve first usable AI-generated output` (**evidence commit**).
+- `5baeded` — `docs: reconcile approved LWBF content and media permissions`.
+- Expected evidence path: `docs/evidence/first-output.zip` and first-version screenshots. The student supplied a screenshot of the first running page; actual repository archive contents and screenshot filenames have not been independently inspected here.
+- Obtain full first implementation SHA locally with `git rev-parse 6e19745`; obtain full evidence SHA with `git rev-parse 5b53f48`. The supplied log contains only abbreviations.
+- If the local exchange already contains the confirmed model name or full SHA, keep that verified metadata when replacing this draft.
