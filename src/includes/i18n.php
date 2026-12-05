@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 
-const SUPPORTED_LOCALES = ['kk', 'ru', 'en'];
+const SUPPORTED_LOCALES = ['kk', 'ru', 'en', 'ja', 'ko'];
+const ALLOWED_RETURN_ROUTES = ['private.php', 'index.php'];
 
 function is_supported_locale($value): bool
 {
@@ -41,8 +42,8 @@ function load_translations(string $locale): array
     }
 
     foreach ($translations as $key => $value) {
-        if (!is_string($key) || !is_string($value)) {
-            throw new RuntimeException('Locale dictionary entries must be strings.');
+        if (!is_string($key) || !is_string($value) || trim($value) === '') {
+            throw new RuntimeException('Locale dictionary entries must be non-empty strings.');
         }
     }
 
@@ -63,4 +64,30 @@ function t(string $key): string
 function e(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function safe_return_route($route, string $fallback = 'private.php'): string
+{
+    if (!in_array($fallback, ALLOWED_RETURN_ROUTES, true)) {
+        throw new InvalidArgumentException('Invalid return route fallback.');
+    }
+
+    return is_string($route) && in_array($route, ALLOWED_RETURN_ROUTES, true)
+        ? $route
+        : $fallback;
+}
+
+function route_url(string $route, string $locale, string $fragment = ''): string
+{
+    if (!in_array($route, ['index.php', 'login.php', 'private.php', 'contact.php', '404.php'], true)) {
+        throw new InvalidArgumentException('Invalid local route.');
+    }
+
+    $url = '/' . $route . '?lang=' . rawurlencode(is_supported_locale($locale) ? $locale : 'en');
+
+    if ($fragment !== '' && preg_match('/^[a-z][a-z0-9-]*$/', $fragment) === 1) {
+        $url .= '#' . $fragment;
+    }
+
+    return $url;
 }

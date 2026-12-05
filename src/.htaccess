@@ -1,0 +1,13 @@
+Options -Indexes
+ErrorDocument 404 /404.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^includes(?:/|$) - [F,L]
+    RewriteRule ^locales(?:/|$) - [F,L]
+    RewriteRule ^(?:\.|config|private-data|backups)(?:/|$) - [F,L]
+</IfModule>
+
+<FilesMatch "^(?:\.|config(?:\.|$))">
+    Require all denied
+</FilesMatch>
