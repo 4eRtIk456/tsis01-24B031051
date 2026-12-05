@@ -1,1 +1,73 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,Display a truthful introduction and an approved public portrait.,high,1
+FR-02,FR,,"Present KBTU education, major and previous school without grades or documents.",high,1
+FR-03,FR,,Present selected subjects and categorized technical skills without invented proficiency scores.,high,1
+FR-04,FR,,"Present hobbies, extracurricular activities and achievements.",high,1
+FR-05,FR,,"Present the LWBF team project with safe links, verified contribution details and approved media when available.",high,1
+FR-06,FR,,Present future study and career plans.,high,1
+FR-07,FR,,Provide professional contact links and a short privacy statement.,high,1
+FR-08,FR,,"Switch all essential content, controls, validation messages and metadata among Kazakh, Russian and English on every main page.",high,1
+FR-09,FR,,Navigate the single-page portfolio via section links and an accessible mobile menu.,high,1
+FR-10,FR,,Provide complete Japanese and Korean translations.,medium,2
+FR-11,FR,,Switch between light and dark themes and persist language and theme preferences locally.,medium,2
+FR-12,FR,,Filter project cards and open accessible project details.,medium,2
+FR-13,FR,,Display an approved creative gallery and categorized skill cards.,medium,2
+FR-14,FR,,"Provide restrained scroll reveals, typing, optional decorative parallax/particles, hover effects and theme transitions.",medium,2
+FR-15,FR,,"Provide scroll progress, a back-to-top control, an original favicon/logo and a helpful localized not-found page.",medium,2
+FR-16,FR,,Authenticate a pre-provisioned demo user on the server and support logout.,medium,2
+FR-17,FR,,Restrict access to demo content and associated restricted assets through server-side checks.,medium,2
+FR-18,FR,,"Accept validated contact messages on the server, store them privately for owner review and report actual submission status.",medium,2
+NFR-01,NFR,,"Responsive: no horizontal overflow at 375 CSS px; readable layouts at 375, 768 and 1440 px.",high,1
+NFR-02,NFR,,"Accessibility: semantic landmarks, meaningful image alt, visible focus, keyboard controls, labeled forms and contrast of at least 4.5:1 for normal text and 3:1 for large text.",high,1
+NFR-03,NFR,,"Usability: consistent navigation, understandable language labels and clear feedback without losing the current section.",high,1
+NFR-04,NFR,,"Privacy: no phone number, address, grades, private identifiers, documents or private photos on public pages or in the public repository; only approved public content.",high,1
+NFR-05,NFR,,"Security: HTTPS, no committed secrets, server-side validation, escaped output, parameterized database queries, CSRF protection and bounded login/contact attempts.",high,2
+NFR-06,NFR,,"Performance: optimize images and defer noncritical assets; target Lighthouse mobile performance >= 80 on a recorded local Chromium run, with any shortfall documented.",medium,3
+NFR-07,NFR,,"Maintainability: separate content/translations, styles and behavior; use stable IDs, clear naming and documented setup.",high,1
+NFR-08,NFR,,Compatibility: core flows work in Chromium and Firefox; hosted mobile and desktop checks cover all supported languages.,high,3
+NFR-09,NFR,,"Dependability: helpful error responses, no broken essential links or missing assets; recover source from Git and document database backup procedure.",high,3
+NFR-10,NFR,,Motion: honor prefers-reduced-motion and keep all essential content usable without animation.,high,2
+NFR-11,NFR,,"Authentication: password hashing, secure HttpOnly SameSite session cookies over HTTPS, session ID rotation on login, server-side logout and no access by direct URL without authentication.",high,2
+US-01,US,FR-01,"As a visitor, I want to see who the portfolio owner is so that I understand its purpose.",high,1
+AC-01,AC,US-01,"Given the home page, When it opens, Then the name or nickname, introduction and approved public portrait with alternative text are shown.",high,1
+US-02,US,FR-02,"As a recruiter, I want to see education so that I can understand the student’s background.",high,1
+AC-02,AC,US-02,"Given the education section, When I read it, Then KBTU, the major and Gymnasium No. 111 are shown without grades or documents.",high,1
+US-03,US,FR-03,"As a recruiter, I want to explore learning and skills so that I can identify relevant knowledge.",high,1
+AC-03,AC,US-03,"Given the learning section, When I browse it, Then the selected subjects and skill categories are visible without fabricated percentages.",high,1
+US-04,US,FR-04,"As a visitor, I want to discover interests and achievements so that I understand the person beyond coding.",high,1
+AC-04,AC,US-04,"Given the activities section, When I read it, Then basketball, music, guitar, games and the stated math achievement are represented accurately.",high,1
+US-05,US,FR-05,"As a recruiter, I want to view the game project so that I can explore relevant work.",high,1
+AC-05,AC,US-05,"Given the projects section, When I view LWBF, Then it is identified as an ongoing team project and its approved repository link opens correctly.",high,1
+US-06,US,FR-06,"As a visitor, I want to learn about future goals so that I understand the owner’s direction.",high,1
+AC-06,AC,US-06,"Given the plans section, When I read it, Then game development, full-stack learning and travel goals are presented as aspirations.",high,1
+US-07,US,FR-07,"As a visitor, I want safe contact options so that I can reach the owner without unnecessary disclosure.",high,1
+AC-07,AC,US-07,"Given the contact and privacy sections, When I inspect them, Then approved professional links and the privacy notice appear without a phone number or private contact details.",high,1
+US-08,US,FR-08,"As a multilingual visitor, I want to select a required language so that I can read the portfolio.",high,1
+AC-08,AC,US-08,"Given each main page, When I select KK, RU or EN, Then essential text, labels, validation messages, metadata and html lang match the selected language without losing context.",high,1
+US-09,US,FR-09,"As a mobile visitor, I want usable navigation so that I can reach any section.",high,1
+AC-09,AC,US-09,"Given a 375 px viewport, When I use the mobile menu and section links, Then I reach the correct sections without horizontal overflow.",high,1
+AC-10,AC,US-09,"Given keyboard-only navigation, When I tab through controls, Then focus is visible and I can activate the menu and links.",high,1
+US-10,US,FR-10,"As a Japanese or Korean reader, I want an additional language so that I can read the same content.",medium,2
+AC-11,AC,US-10,"Given each main page, When I select JP or KR, Then all essential content and controls are translated and html lang is ja or ko respectively.",medium,2
+US-11,US,FR-11,"As a returning visitor, I want my language and theme preferences retained so that the site feels consistent.",medium,2
+AC-12,AC,US-11,"Given any supported language and theme, When I change them and reload, Then the selected preferences persist and the theme remains readable.",medium,2
+US-12,US,FR-12,"As a visitor, I want to filter projects and inspect details so that I can find relevant work.",medium,2
+AC-13,AC,US-12,"Given approved project cards, When I choose a category, Then only matching cards appear or a localized empty state is shown.",medium,2
+AC-14,AC,US-12,"Given a project card, When I open and close its details using keyboard or pointer, Then focus is managed and the current page context is retained.",medium,2
+US-13,US,FR-13,"As a visitor, I want to view creative work and skills so that I can understand the owner’s interests.",medium,2
+AC-15,AC,US-13,"Given approved creative items, When I open the gallery, Then the items have meaningful alternative text and no private media is exposed.",medium,2
+US-14,US,FR-14,"As a motion-sensitive visitor, I want a comfortable experience so that I can read the site.",medium,2
+AC-16,AC,US-14,"Given default motion settings, When I scroll, Then decorative animations never block content or navigation.",medium,2
+AC-17,AC,US-14,"Given reduced motion is enabled, When I open the site, Then nonessential motion is disabled or minimized and all content remains accessible.",high,2
+US-15,US,FR-15,"As a visitor, I want orientation and error recovery so that I can navigate confidently.",medium,2
+AC-18,AC,US-15,"Given a long page, When I scroll and activate back-to-top, Then progress updates and the page returns to the top.",medium,2
+AC-19,AC,US-15,"Given an unknown public path, When I open it, Then a helpful localized not-found response offers a working return-home link; a valid page has its own favicon.",medium,2
+US-16,US,FR-16,"As a demo user, I want secure login and logout so that I can access restricted content.",medium,2
+AC-20,AC,US-16,"Given valid provisioned demo credentials, When I submit the login form over HTTPS, Then a fresh authenticated session is established and the demo area opens.",medium,2
+AC-21,AC,US-16,"Given invalid or empty credentials, When I submit login, Then a localized safe error appears and no authenticated session is created.",high,2
+AC-22,AC,US-16,"Given an authenticated session, When I log out and revisit the protected URL, Then access is denied and protected content is not returned.",high,2
+US-17,US,FR-17,"As the site owner, I want protected resources inaccessible to unauthorized users so that access control is real.",medium,2
+AC-23,AC,US-17,"Given a visitor without a valid session, When they request protected pages or restricted asset URLs directly, Then the server rejects access without returning restricted content.",high,2
+US-18,US,FR-18,"As a visitor, I want to submit a contact message so that I can contact the owner directly.",medium,2
+AC-24,AC,US-18,"Given a valid contact message and CSRF token, When I submit the form, Then the server stores one message privately and confirms success only after successful storage.",medium,2
+AC-25,AC,US-18,"Given invalid fields, a missing CSRF token or storage failure, When I submit the form, Then the server rejects or safely reports failure without a false success message or exposing internals.",high,2
