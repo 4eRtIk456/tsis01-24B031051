@@ -1,0 +1,25 @@
+flowchart TD
+    H["/ — Public portfolio"]
+    H --> I["#intro — Home"]
+    H --> E["#education — Education"]
+    H --> S["#subjects — Learning and skills"]
+    H --> P["#projects — LWBF"]
+    H --> A["#activities — Interests and achievements"]
+    H --> F["#plans — Future plans"]
+    H --> C["#contact — Links and message form"]
+    H --> V["#privacy — Privacy notice"]
+    P --> D["Project details and gallery dialog"]
+    P --> R["External LWBF repository"]
+    C --> X["External GitHub / GitLab / Steam"]
+    C --> M["POST /contact.php"]
+    M -->|"Localized feedback"| C
+    H --> L["/login.php — Secret Area"]
+    L -->|"Valid session"| Q["/private.php — Demo content"]
+    L -->|"Invalid credentials"| L
+    Q --> B["/private-media.php — Guarded media"]
+    Q --> O["POST /logout.php"]
+    O --> H
+    U["Unknown public route"] --> N["/404.php — HTTP 404"]
+    N --> H
+    L --> H
+    Q --> H

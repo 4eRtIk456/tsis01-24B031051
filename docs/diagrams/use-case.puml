@@ -1,0 +1,45 @@
+@startuml
+left to right direction
+skinparam shadowing false
+actor Visitor as V
+actor "Provisioned demo user" as D
+actor "Portfolio owner" as O
+D --|> V
+rectangle "4ertik personal portfolio" {
+  usecase "Read portfolio and\nprivacy notice" as Read
+  usecase "Select language / theme" as Pref
+  usecase "Navigate sections" as Nav
+  usecase "Filter projects and\nview gallery/details" as Project
+  usecase "Follow approved links" as Links
+  usecase "Submit contact message" as Contact
+  usecase "Validate input / CSRF\nand abuse limits" as Validate
+  usecase "Log in" as Login
+  usecase "Verify credentials" as Verify
+  usecase "Read restricted demo\nand guarded media" as Restricted
+  usecase "Check valid session" as Guard
+  usecase "Log out" as Logout
+}
+rectangle "Non-public hosting administration" {
+  usecase "Provision demo user/items" as Provision
+  usecase "Review and delete\ncontact messages" as Review
+}
+V --> Read
+V --> Pref
+V --> Nav
+V --> Project
+V --> Links
+V --> Contact
+Contact ..> Validate : <<include>>
+D --> Login
+Login ..> Verify : <<include>>
+D --> Restricted
+Restricted ..> Guard : <<include>>
+D --> Logout
+Logout ..> Guard : <<include>>
+O --> Provision
+O --> Review
+note right of Restricted
+  No private contacts or documents.
+  Demo user cannot read messages.
+end note
+@enduml

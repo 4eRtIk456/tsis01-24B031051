@@ -1,0 +1,44 @@
+@startuml
+actor "Demo user" as User
+participant Browser
+participant "PHP login / logout" as Auth
+participant "Session guard" as Guard
+database MySQL as DB
+User -> Browser : Open login
+Browser -> Auth : GET /login.php
+Auth --> Browser : Form + CSRF token
+User -> Browser : Submit credentials
+Browser -> Auth : POST credentials + token
+Auth -> Guard : Check CSRF and abuse limits
+Guard -> DB : Read/update rate-limit state
+alt Allowed request
+  Auth -> DB : Parameterized account lookup
+  DB --> Auth : Password hash / account state
+  Auth -> Auth : password_verify
+  alt Valid active account
+    Auth -> Guard : Rotate ID, set authenticated session
+    Auth --> Browser : Redirect /private.php
+  else Invalid credentials
+    Auth -> Guard : Record failed attempt
+    Auth --> Browser : Localized generic error
+  end
+else Invalid CSRF / rate limited
+  Auth --> Browser : Localized rejection
+end
+Browser -> Guard : GET /private.php or /private-media.php
+alt Authenticated and not expired
+  Guard -> DB : Read approved demo item
+  DB --> Guard : Demo content
+  Guard --> Browser : Content + no-store
+else Missing/expired session
+  Guard --> Browser : Deny or redirect (no content)
+end
+opt User logged in and chooses logout
+  User -> Browser : Log out
+  Browser -> Auth : POST /logout.php + CSRF
+  Auth -> Guard : Validate token and destroy session
+  Auth --> Browser : Redirect home
+  Browser -> Guard : Revisit protected route
+  Guard --> Browser : Deny / redirect
+end
+@enduml

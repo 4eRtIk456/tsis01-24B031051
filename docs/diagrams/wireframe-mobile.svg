@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="2380" viewBox="0 0 375 2380" role="img"><title>4ertik mobile low-fidelity wireframe at 375 CSS pixels</title>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#292431}.small{fill:#675f73}</style></defs>
+<rect width="375" height="2380" fill="#faf8fc"/>
+<rect x="0" y="0" width="375" height="62" rx="0" fill="#f1edf5" stroke="none"/>
+<rect x="0" y="0" width="108" height="3" rx="0" fill="#a995c8" stroke="none"/>
+<text x="20" y="38" font-size="22" font-weight="700" text-anchor="start" class="">4ertik.</text>
+<rect x="234" y="9" width="50" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="259.0" y="36.0" font-size="11" font-weight="700" text-anchor="middle" class="">Theme</text>
+<rect x="294" y="9" width="61" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="324.5" y="36.0" font-size="13" font-weight="700" text-anchor="middle" class="">Menu</text>
+<rect x="20" y="72" width="335" height="120" rx="8" fill="#f3eff7" stroke="#b8afc5"/>
+<text x="31" y="91" font-size="12" font-weight="700" text-anchor="start" class="small">Expanded menu (illustrated)</text>
+<text x="31" y="114" font-size="13" font-weight="400" text-anchor="start" class="">Education · Learning · Projects</text>
+<text x="31" y="134" font-size="12" font-weight="400" text-anchor="start" class="">Activities · Plans · Contact · Secret Area</text>
+<rect x="31" y="142" width="313" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="187.5" y="169.0" font-size="13" font-weight="700" text-anchor="middle" class="">KK    RU    EN    JP    KR</text>
+<text x="20" y="216" font-size="12" font-weight="700" text-anchor="start" class="small">01 / INTRO</text>
+<text x="20" y="260" font-size="37" font-weight="700" text-anchor="start" class="">Hi, I’m Alina.</text>
+<text x="20" y="291" font-size="19" font-weight="700" text-anchor="start" class="">Aspiring Game Developer</text>
+<text x="20" y="314" font-size="14" font-weight="400" text-anchor="start" class="small">KBTU student · code and creativity</text>
+<rect x="20" y="333" width="160" height="44" rx="8" fill="#d7cce8" stroke="#9586ae"/>
+<text x="100.0" y="360.0" font-size="13" font-weight="700" text-anchor="middle" class="">Explore my work</text>
+<rect x="191" y="333" width="100" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="241.0" y="360.0" font-size="13" font-weight="700" text-anchor="middle" class="">GitHub</text>
+<rect x="99" y="391" width="176" height="235" rx="8" fill="#eeeaf2" stroke="#b8afc5"/>
+<path d="M109 401 L265 616" stroke="#b8afc5" fill="none"/>
+<path d="M265 401 L109 616" stroke="#b8afc5" fill="none"/>
+<rect x="107" y="490.5" width="160" height="36" rx="3" fill="#faf8fc" stroke="none"/>
+<text x="187.0" y="513.5" font-size="14" font-weight="400" text-anchor="middle" class="small">Approved portrait</text>
+<path d="M20 650 L355 650" stroke="#b8afc5" fill="none"/>
+<text x="20" y="674" font-size="12" font-weight="700" text-anchor="start" class="small">02 / EDUCATION</text>
+<text x="20" y="704" font-size="25" font-weight="700" text-anchor="start" class="">My journey</text>
+<rect x="20" y="720" width="335" height="92" rx="8" fill="#f3eff7" stroke="#b8afc5"/>
+<text x="36" y="750" font-size="18" font-weight="700" text-anchor="start" class="">KBTU</text>
+<text x="36" y="775" font-size="14" font-weight="400" text-anchor="start" class="small">Third year · Major / School</text>
+<rect x="20" y="824" width="335" height="85" rx="8" fill="#f3eff7" stroke="#b8afc5"/>
+<text x="36" y="854" font-size="18" font-weight="700" text-anchor="start" class="">Gymnasium No. 111</text>
+<text x="36" y="879" font-size="14" font-weight="400" text-anchor="start" class="small">Grades 3–11 · honors</text>
+<path d="M20 925 L355 925" stroke="#b8afc5" fill="none"/>
+<text x="20" y="950" font-size="12" font-weight="700" text-anchor="start" class="small">03 / SUBJECTS</text>
+<text x="20" y="981" font-size="25" font-weight="700" text-anchor="start" class="">Learning &amp; skills</text>
+<rect x="20" y="996" width="335" height="87" rx="8" fill="#f3eff7" stroke="#b8afc5"/>
+<text x="36" y="1026" font-size="18" font-weight="700" text-anchor="start" class="">Selected subjects</text>
+<text x="36" y="1051" font-size="14" font-weight="400" text-anchor="start" class="small">Seven learning areas</text>
+<rect x="20" y="1094" width="335" height="88" rx="8" fill="#f3eff7" stroke="#b8afc5"/>
+<text x="36" y="1124" font-size="18" font-weight="700" text-anchor="start" class="">Skill categories</text>
+<text x="36" y="1149" font-size="14" font-weight="400" text-anchor="start" class="small">Programming · Web · Game · Creative</text>
+<path d="M20 1199 L355 1199" stroke="#b8afc5" fill="none"/>
+<text x="20" y="1223" font-size="12" font-weight="700" text-anchor="start" class="small">04 / PROJECTS</text>
+<text x="20" y="1253" font-size="25" font-weight="700" text-anchor="start" class="">Selected work</text>
+<rect x="20" y="1267" width="83" height="44" rx="8" fill="#d7cce8" stroke="#9586ae"/>
+<text x="61.5" y="1294.0" font-size="13" font-weight="700" text-anchor="middle" class="">All</text>
+<rect x="112" y="1267" width="94" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="159.0" y="1294.0" font-size="13" font-weight="700" text-anchor="middle" class="">Games</text>
+<rect x="215" y="1267" width="83" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="256.5" y="1294.0" font-size="13" font-weight="700" text-anchor="middle" class="">Web</text>
+<rect x="20" y="1323" width="335" height="155" rx="8" fill="#eeeaf2" stroke="#b8afc5"/>
+<path d="M30 1333 L345 1468" stroke="#b8afc5" fill="none"/>
+<path d="M345 1333 L30 1468" stroke="#b8afc5" fill="none"/>
+<rect x="28" y="1382.5" width="319" height="36" rx="3" fill="#faf8fc" stroke="none"/>
+<text x="187.5" y="1405.5" font-size="15" font-weight="400" text-anchor="middle" class="small">LWBF screenshot</text>
+<text x="20" y="1505" font-size="22" font-weight="700" text-anchor="start" class="">Little Witch in Big Forest</text>
+<text x="20" y="1530" font-size="14" font-weight="400" text-anchor="start" class="small">Pixel-art horror · Team project</text>
+<rect x="20" y="1542" width="155" height="44" rx="8" fill="#d7cce8" stroke="#9586ae"/>
+<text x="97.5" y="1569.0" font-size="13" font-weight="700" text-anchor="middle" class="">Project details</text>
+<rect x="185" y="1542" width="145" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="257.5" y="1569.0" font-size="13" font-weight="700" text-anchor="middle" class="">Repository</text>
+<text x="20" y="1607" font-size="12" font-weight="400" text-anchor="start" class="small">Dialog: story, roles and image navigation</text>
+<path d="M20 1626 L355 1626" stroke="#b8afc5" fill="none"/>
+<text x="20" y="1650" font-size="12" font-weight="700" text-anchor="start" class="small">05 / ACTIVITIES</text>
+<text x="20" y="1680" font-size="25" font-weight="700" text-anchor="start" class="">Beyond the code</text>
+<rect x="20" y="1694" width="165" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="102.5" y="1721.0" font-size="13" font-weight="700" text-anchor="middle" class="">Basketball</text>
+<rect x="190" y="1694" width="165" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="272.5" y="1721.0" font-size="13" font-weight="700" text-anchor="middle" class="">Mathematics</text>
+<rect x="20" y="1743" width="165" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="102.5" y="1770.0" font-size="13" font-weight="700" text-anchor="middle" class="">Music &amp; guitar</text>
+<rect x="190" y="1743" width="165" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="272.5" y="1770.0" font-size="13" font-weight="700" text-anchor="middle" class="">Gaming</text>
+<path d="M20 1802 L355 1802" stroke="#b8afc5" fill="none"/>
+<text x="20" y="1827" font-size="12" font-weight="700" text-anchor="start" class="small">06 / PLANS</text>
+<text x="20" y="1857" font-size="25" font-weight="700" text-anchor="start" class="">What comes next</text>
+<text x="20" y="1880" font-size="14" font-weight="400" text-anchor="start" class="">Game development · Full-stack · Travel</text>
+<path d="M20 1898 L355 1898" stroke="#b8afc5" fill="none"/>
+<text x="20" y="1922" font-size="12" font-weight="700" text-anchor="start" class="small">07 / CONTACT</text>
+<text x="20" y="1951" font-size="25" font-weight="700" text-anchor="start" class="">Let’s connect</text>
+<rect x="20" y="1962" width="109" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="74.5" y="1989.0" font-size="13" font-weight="700" text-anchor="middle" class="">GitHub</text>
+<rect x="133" y="1962" width="109" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="187.5" y="1989.0" font-size="13" font-weight="700" text-anchor="middle" class="">GitLab</text>
+<rect x="246" y="1962" width="109" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="300.5" y="1989.0" font-size="13" font-weight="700" text-anchor="middle" class="">Steam</text>
+<rect x="20" y="2018" width="335" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="187.5" y="2045.0" font-size="13" font-weight="700" text-anchor="middle" class="">Name (optional)</text>
+<rect x="20" y="2070" width="335" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="187.5" y="2097.0" font-size="13" font-weight="700" text-anchor="middle" class="">Reply email</text>
+<rect x="20" y="2122" width="335" height="75" rx="8" fill="#fff" stroke="#b8afc5"/>
+<text x="31" y="2147" font-size="14" font-weight="400" text-anchor="start" class="small">Message</text>
+<text x="20" y="2212" font-size="12" font-weight="400" text-anchor="start" class="small">Privacy note and localized feedback</text>
+<rect x="20" y="2224" width="335" height="44" rx="8" fill="#d7cce8" stroke="#9586ae"/>
+<text x="187.5" y="2251.0" font-size="14" font-weight="700" text-anchor="middle" class="">Send message</text>
+<text x="20" y="2290" font-size="12" font-weight="700" text-anchor="start" class="small">08 / PRIVACY</text>
+<text x="20" y="2312" font-size="13" font-weight="400" text-anchor="start" class="">Short data-use and retention notice.</text>
+<rect x="0" y="2334" width="375" height="46" rx="0" fill="#f1edf5" stroke="none"/>
+<text x="20" y="2363" font-size="13" font-weight="400" text-anchor="start" class="">4ertik. / Secret Area</text>
+<rect x="254" y="2335" width="101" height="44" rx="8" fill="#faf8fc" stroke="#9586ae"/>
+<text x="304.5" y="2362.0" font-size="12" font-weight="700" text-anchor="middle" class="">Back to top</text>
+</svg>

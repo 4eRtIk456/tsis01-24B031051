@@ -1,0 +1,53 @@
+@startuml
+skinparam componentStyle rectangle
+skinparam shadowing false
+actor Visitor
+actor "Portfolio owner" as Owner
+node "Browser" {
+  component "Semantic HTML UI" as UI
+  component "CSS / progressive JS" as JS
+  component "Local preferences" as Pref
+  UI --> JS
+  JS --> Pref : theme
+}
+node "InfinityFree / HTTPS" {
+  component "Public page + 404" as Public
+  component "Login / logout" as Login
+  component "Protected page / media" as Private
+  component "Contact POST" as Contact
+  component "Shared views and i18n" as I18n
+  component "Session guard / CSRF / limits" as Sec
+  component "PDO data access" as PDO
+  artifact "Five JSON dictionaries" as Locale
+  artifact "Approved WebP and original SVG" as Assets
+  artifact "Private runtime config\n(not tracked)" as Config
+  database "MySQL\nusers, demo_items,\ncontact_messages, rate_limits" as DB
+  Public --> I18n
+  Login --> I18n
+  Private --> I18n
+  Contact --> I18n : feedback keys
+  Login --> Sec
+  Private --> Sec
+  Contact --> Sec
+  Sec --> PDO
+  Login --> PDO
+  Private --> PDO
+  Contact --> PDO
+  I18n --> Locale
+  Public --> Assets
+  PDO --> Config
+  PDO --> DB
+  component "Hosting DB administration\n(owner only)" as Admin
+  Admin --> DB
+}
+Visitor --> UI
+UI --> Public : GET
+UI --> Login : GET / POST
+UI --> Private : guarded GET
+UI --> Contact : POST
+Owner --> Admin
+note bottom of DB
+  No public message-read endpoint.
+  Restricted items provisioned outside Git.
+end note
+@enduml
