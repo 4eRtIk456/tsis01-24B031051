@@ -1758,6 +1758,76 @@ body {
     background: var(--color-surface);
 }
 
+.private-panel {
+    width: min(100%, 960px);
+    align-self: start;
+}
+
+.private-language-note {
+    margin: 18px 0 0;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.private-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+    margin: 28px 0;
+}
+
+.private-item {
+    min-width: 0;
+    padding: clamp(18px, 3vw, 26px);
+    border: 1px solid var(--color-line);
+    background: var(--color-background);
+}
+
+.private-item h2 {
+    margin-bottom: 12px;
+    color: var(--color-text);
+    font-size: clamp(19px, 2.2vw, 23px);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.private-item p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.private-item-media-slot:not(:empty) {
+    margin-top: 20px;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.private-item-media {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    object-fit: contain;
+}
+
+.private-item-media[hidden] {
+    display: none;
+}
+
+.private-panel > form {
+    margin: 24px 0 16px;
+}
+
+.private-panel > .text-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+}
+
 .route-panel h1 {
     margin-bottom: 18px;
     font-size: clamp(36px, 6vw, 64px);

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/bootstrap.php';
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/private_media.php';
 
 $userId = require_authenticated_user();
 $items = [];
@@ -10,7 +11,11 @@ $privateDataUnavailable = false;
 
 try {
     $statement = database_connection()->prepare(
-        'SELECT id, title, body FROM demo_items ORDER BY created_at DESC, id DESC LIMIT 50'
+        'SELECT id, title, body, image_mime, OCTET_LENGTH(image_data) AS image_size,
+                HEX(LEFT(image_data, 12)) AS image_header_hex
+         FROM demo_items
+         ORDER BY created_at DESC, id DESC
+         LIMIT 50'
     );
     $statement->execute();
     $items = $statement->fetchAll();
@@ -22,31 +27,18 @@ try {
 require __DIR__ . '/includes/header.php';
 ?>
     <main class="route-main section-wrap" id="main-content" tabindex="-1">
-        <section class="route-panel" aria-labelledby="private-title">
+        <section class="route-panel private-panel" aria-labelledby="private-title">
             <p class="eyebrow"><?= e(t('private.eyebrow')) ?></p>
             <h1 id="private-title"><?= e(t('private.title')) ?></h1>
             <p class="route-intro"><?= e(t('private.intro')) ?></p>
             <p class="notice" role="status"><?= e(t('private.safe_notice')) ?></p>
+            <p class="private-language-note"><?= e(t('private.content_language_note')) ?></p>
             <?php if ($privateDataUnavailable): ?>
                 <p class="notice notice-warning" role="alert"><?= e(t('private.unavailable')) ?></p>
             <?php elseif ($items === []): ?>
                 <p class="empty-state"><?= e(t('private.empty')) ?></p>
             <?php else: ?>
-                <div class="private-items">
-                    <?php foreach ($items as $item): ?>
-                        <article class="private-item">
-                            <h2><?= e((string) $item['title']) ?></h2>
-                            <p><?= nl2br(e((string) $item['body'])) ?></p>
-                            <?php if (is_int($item['id']) || ctype_digit((string) $item['id'])): ?>
-                                <img
-                                    src="private-media.php?id=<?= e((string) $item['id']) ?>&amp;lang=<?= e($locale) ?>"
-                                    alt="<?= e(t('private.media_alt')) ?>"
-                                    loading="lazy"
-                                >
-                            <?php endif; ?>
-                        </article>
-                    <?php endforeach; ?>
-                </div>
+                <?= render_private_items($items, $locale) ?>
             <?php endif; ?>
             <form method="post" action="logout.php">
                 <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">

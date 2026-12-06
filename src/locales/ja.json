@@ -181,6 +181,8 @@
   "private.logout": "ログアウト",
   "private.home": "公開ポートフォリオに戻る",
   "private.media_alt": "アクセス制限されたデモ画像",
+  "private.media_unavailable": "このデモ画像は現在利用できません。",
+  "private.content_language_note": "データベースのタイトルと本文は入力されたまま表示され、自動翻訳されません。",
   "logout.eyebrow": "セッション管理",
   "logout.title": "ログアウトを完了できませんでした",
   "logout.csrf": "ログアウトリクエストを確認できませんでした。セッションは変更されていません。",

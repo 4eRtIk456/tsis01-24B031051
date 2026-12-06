@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/bootstrap.php';
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/private_media.php';
 
 require_authenticated_user();
 
@@ -29,16 +30,10 @@ try {
     exit;
 }
 
-$allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-
-if (!is_array($media)
-    || !is_string($media['image_mime'])
-    || !in_array($media['image_mime'], $allowedTypes, true)
-    || !is_string($media['image_data'])
-    || $media['image_data'] === ''
-) {
+if (private_media_response_status($media) !== 200) {
     http_response_code(404);
     header('Cache-Control: no-store, private');
+    header('Pragma: no-cache');
     exit;
 }
 

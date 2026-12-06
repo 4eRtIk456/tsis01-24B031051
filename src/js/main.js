@@ -10,6 +10,81 @@
 
     root.classList.add('js');
 
+    const privateMediaObjectUrls = new Set();
+    const allowedPrivateMediaTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+    const loadPrivateMedia = async (slot) => {
+        try {
+            const mediaUrl = new URL(slot.dataset.privateMediaUrl, window.location.href);
+            if (mediaUrl.origin !== window.location.origin) {
+                slot.textContent = slot.dataset.mediaUnavailable || '';
+                return;
+            }
+
+            const response = await window.fetch(mediaUrl.href, {
+                credentials: 'same-origin',
+                cache: 'no-store'
+            });
+            const responseType = (response.headers.get('Content-Type') || '').split(';', 1)[0].trim().toLowerCase();
+
+            if (!response.ok || !allowedPrivateMediaTypes.includes(responseType)) {
+                slot.textContent = slot.dataset.mediaUnavailable || '';
+                return;
+            }
+
+            const imageData = await response.blob();
+            if (imageData.size === 0 || imageData.type.toLowerCase() !== responseType) {
+                slot.textContent = slot.dataset.mediaUnavailable || '';
+                return;
+            }
+
+            const objectUrl = URL.createObjectURL(imageData);
+            privateMediaObjectUrls.add(objectUrl);
+            const image = document.createElement('img');
+            image.className = 'private-item-media';
+            image.alt = slot.dataset.privateMediaAlt || '';
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            image.addEventListener('load', () => {
+                URL.revokeObjectURL(objectUrl);
+                privateMediaObjectUrls.delete(objectUrl);
+            }, { once: true });
+            image.addEventListener('error', () => {
+                URL.revokeObjectURL(objectUrl);
+                privateMediaObjectUrls.delete(objectUrl);
+                slot.textContent = slot.dataset.mediaUnavailable || '';
+            }, { once: true });
+            image.src = objectUrl;
+            slot.replaceChildren(image);
+        } catch (error) {
+            console.error('Unable to load protected demonstration media.', error);
+            slot.textContent = slot.dataset.mediaUnavailable || '';
+        }
+    };
+
+    const privateMediaSlots = Array.from(document.querySelectorAll('[data-private-media-url]'));
+    if ('IntersectionObserver' in window) {
+        const mediaObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    mediaObserver.unobserve(entry.target);
+                    void loadPrivateMedia(entry.target);
+                }
+            });
+        }, { rootMargin: '160px' });
+        privateMediaSlots.forEach((slot) => mediaObserver.observe(slot));
+    } else {
+        void privateMediaSlots.reduce(
+            (queue, slot) => queue.then(() => loadPrivateMedia(slot)),
+            Promise.resolve()
+        );
+    }
+
+    window.addEventListener('pagehide', () => {
+        privateMediaObjectUrls.forEach((objectUrl) => URL.revokeObjectURL(objectUrl));
+        privateMediaObjectUrls.clear();
+    });
+
     const applyTheme = (theme) => {
         const selectedTheme = theme === 'light' ? 'light' : 'dark';
         root.dataset.theme = selectedTheme;

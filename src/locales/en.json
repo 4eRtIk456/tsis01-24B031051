@@ -181,6 +181,8 @@
   "private.logout": "Sign out",
   "private.home": "Return to the public portfolio",
   "private.media_alt": "Restricted demonstration media",
+  "private.media_unavailable": "This demonstration image is unavailable.",
+  "private.content_language_note": "Database item titles and text appear as entered and are not translated automatically.",
   "logout.eyebrow": "Session control",
   "logout.title": "Sign-out request not completed",
   "logout.csrf": "The sign-out request could not be verified. Your session has not been changed.",

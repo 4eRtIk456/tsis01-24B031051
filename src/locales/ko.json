@@ -181,6 +181,8 @@
   "private.logout": "로그아웃",
   "private.home": "공개 포트폴리오로 돌아가기",
   "private.media_alt": "접근이 제한된 데모 이미지",
+  "private.media_unavailable": "이 데모 이미지를 사용할 수 없습니다.",
+  "private.content_language_note": "데이터베이스 제목과 본문은 입력된 언어 그대로 표시되며 자동 번역되지 않습니다.",
   "logout.eyebrow": "세션 관리",
   "logout.title": "로그아웃 요청을 완료하지 못했습니다",
   "logout.csrf": "로그아웃 요청을 확인할 수 없습니다. 세션은 변경되지 않았습니다.",
