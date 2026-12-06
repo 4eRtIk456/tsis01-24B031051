@@ -28,3 +28,6 @@ From repository root (PowerShell):
 - No horizontal overflow at 375 CSS px; readable at 768 and 1440; visible focus, keyboard accessibility, meaningful alt, labeled forms, reduced motion, contrast targets per NFR-02.
 - Later backend: real server authorization, CSRF, password hashes, session rotation, secure production cookies, rate limits, PDO prepared statements, honest storage outcomes. No restricted bytes returned before authorization.
 - Report checks actually executed, results and limitations; no PASS without evidence. Stop at requested boundary so first output can be archived before later changes.
+
+## T8 deployment exception
+Keep actual runtime configuration outside Git. Local/test config remains outside web root. InfinityFree fallback uses only the fixed guarded `_private/private_config.php` path with `Require all denied`; never weaken the checks or publish config. See DD-07 and `docs/06_deployment.md`. Do not claim hosted cookie/retention/independent review without evidence.

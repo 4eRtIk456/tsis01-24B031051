@@ -2,7 +2,7 @@
 id: 1
 date: 
 tool: ChatGPT
-model: "Copilot Fusion/Standard"
+model: "Not confirmed in available planning transcript"
 stage: planning
 ---
 

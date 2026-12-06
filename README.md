@@ -3,18 +3,18 @@
 ## Student
 - Alina Kim
 - Kazakh-British Technical University (KBTU)
-- Group: Tue, 13 - 16 (verify against course roster)
+- Group: Tue, 13 - 16
 
 ## Links
-- Repository: https://github.com/4eRtIk456/tsis01-24B031051 (intended repository; verify)
-- Public website: not yet recorded
-- AI implementation workflow: VS Code + GitHub Copilot (planned; confirm actual tool in AI record)
+- Repository: https://github.com/4eRtIk456/tsis01-24B031051
+- Public website: https://4ertik-portfolio.42web.io/
+- AI implementation workflow: VS Code + GitHub Copilot
 - Featured team project: https://github.com/4eRtIk456/LWBF
 
 ## Scope and implementation status
-This repository preserves the Iteration 1 baseline and contains the implemented Iteration 2 portfolio. The implementation is represented in Git history; the T6 QA suite and its documentation are the current uncommitted work. The public portfolio is server-rendered PHP with semantic HTML, plain CSS, progressive JavaScript and five JSON locales (`kk`, `ru`, `en`, `ja`, `ko`). It uses the approved portrait and four LWBF screenshots, the student-confirmed Phoebe/Ivy story and contribution areas, and only the approved GitHub, GitLab, Steam and LWBF links.
+This repository preserves the Iteration 1 baseline and contains the implemented Iteration 2 portfolio. The implementation is represented in Git history; T6 QA and T7 review evidence are retained; T8 publication is documented below. The public portfolio is server-rendered PHP with semantic HTML, plain CSS, progressive JavaScript and five JSON locales (`kk`, `ru`, `en`, `ja`, `ko`). It uses the approved portrait and four LWBF screenshots, the student-confirmed Phoebe/Ivy story and contribution areas, and only the approved GitHub, GitLab, Steam and LWBF links.
 
-The implementation includes theme preferences, project filters/details/gallery, localized login/private/logout/error routes and a PDO/MySQL contact handler. Authentication and message storage are real server-side features only when a private runtime configuration and database are available; the repository contains no seeded account, credentials or message. `docs/requirements.csv` remains the canonical requirement source. The final public browser regression passed 128 tests with zero failures/skips/flakes across Chromium desktop/mobile emulation, Firefox and WebKit. The corrected isolated MySQL suite passed in `portfolio_test`: 3 passed (8.1 seconds), covering authentication/session rotation/protected media/logout, contact persistence/fixture cleanup and login throttling. A local Lighthouse mobile-emulation audit scored Performance 85 and Accessibility/Best Practices/SEO 100. The original failed rate-limit run remains preserved. Hosted HTTPS, hosted database behavior, independent human testing and deployment remain unverified. The current T6/T7 records are in `docs/04_testing.md`, `docs/05_ai_review.md` and `docs/evidence/testing/`; no teacher approval or hosted deployment is claimed.
+The implementation includes theme preferences, project filters/details/gallery, localized login/private/logout/error routes and a PDO/MySQL contact handler. Authentication and message storage are real server-side features only when a private runtime configuration and database are available; the repository contains no seeded account, credentials or message. `docs/requirements.csv` remains the canonical requirement source. The final public browser regression passed 128 tests with zero failures/skips/flakes across Chromium desktop/mobile emulation, Firefox and WebKit. The corrected isolated MySQL suite passed in `portfolio_test`: 3 passed (8.1 seconds), covering authentication/session rotation/protected media/logout, contact persistence/fixture cleanup and login throttling. A local Lighthouse mobile-emulation audit scored Performance 85 and Accessibility/Best Practices/SEO 100. The original failed rate-limit run remains preserved. The student deployed to InfinityFree on 2026-12-06 and observed hosted login, three demo cards, contact persistence and rate limiting. The student also confirmed Sign out and hosted Secure/HttpOnly cookie flags (session SameSite=Strict, language SameSite=Lax). Independent human testing, redirect/raw headers and full hosted verification remain pending. The current T6/T7 records are in `docs/04_testing.md`, `docs/05_ai_review.md` and `docs/evidence/testing/`; no teacher approval is claimed.
 
 The security policy blocks inline scripts. It permits inline style attributes because progressive JavaScript updates CSS custom properties for the reading-progress and parallax effects; no third-party script or style assets are loaded.
 
@@ -35,7 +35,7 @@ The public portfolio runs without MySQL. The login and contact endpoints fail sa
 
 Do not install or enable a database service unless you choose to. Use a disposable local database for testing; never put runtime configuration, demo credentials, real messages or database exports in the repository.
 
-1. Create an empty local MySQL database named `4ertik_portfolio` with `utf8mb4`, then import `database/schema.sql` into that selected database (for example, in MySQL Workbench or with `mysql -u root -p 4ertik_portfolio < database\schema.sql` from `cmd.exe`).
+1. Create an empty local MySQL database named `portfolio` (or use the database name in your external DSN) with `utf8mb4`, then import `database/schema.sql` into that selected database (for example, in MySQL Workbench or with `mysql -u root -p portfolio < database\schema.sql` from `cmd.exe`).
 2. Create a private config outside the repository and outside `src/`. In PowerShell:
 
    ```powershell
@@ -78,9 +78,9 @@ Do not install or enable a database service unless you choose to. Use a disposab
 1. Verify the hosting account's supported PHP version, PDO/MySQL driver, HTTPS behavior, database name/user, custom 404 behavior and a secure runtime-config location before enabling server features.
 2. Upload the contents of `src/` to `htdocs/` over the hosting account's supported secure file-transfer method. Keep `database/`, `tools/`, `config/` and repository-only files out of `htdocs/`.
 3. Create the database/user in the hosting control panel, select that database in its database administration tool, then import `database/schema.sql`. Adjust the DSN in an external runtime config to the host-provided database name and hostname.
-4. Configure `PORTFOLIO_CONFIG` only through a hosting-supported mechanism that points outside the web root. The config must contain the least-privileged app DB credentials and a unique rate-limit key. If the host cannot provide a private config path/environment mechanism, **do not put secrets under `htdocs/` or enable login/contact storage**; leave backend routes safely unavailable until hosting is verified.
+4. Prefer external `PORTFOLIO_CONFIG`. For this InfinityFree deployment, the tested fallback is `htdocs/_private/private_config.php`, with `Require all denied` in `.htaccess` and a PHP loader guard. Never commit the real config. Verify denial with harmless files on HTTP/HTTPS before use; if protection fails, disable backend features. See `docs/06_deployment.md` for trade-offs and actual evidence.
 5. If the host disallows external DB connections, do not expose credentials to a local provisioning script. Generate a password hash locally with PHP, enter it directly in the host's private database administration interface, and never save the chosen password, hash or demo credentials in Git, screenshots or evidence. For example, use the same `Read-Host -AsSecureString` pattern above and pipe the temporary plaintext value to `php -r '$password = rtrim(stream_get_contents(STDIN), "\r\n"); echo password_hash($password, PASSWORD_DEFAULT), PHP_EOL;'`; enter that one-time hash and a chosen username with the database administration tool's insert interface. Clear the output/clipboard afterward. Provision only harmless demo content.
-6. Confirm the deployed site's HTTPS cookie behavior, actual 404 status, direct-URL authorization, contact storage/error paths and private-media denial on the real host before describing deployment as complete. No hosted check is claimed by this README.
+6. Hosted cookie attributes, login/logout and contact persistence were student-verified. On redeployment, recheck them, actual 404 status, direct-URL authorization, contact error paths, HTTP-to-HTTPS redirect and private-media denial on the real host.
 
 The backend has no registration or public message-read endpoint. No email is sent. Contact messages are stored only after a successful insert; manual 30-day deletion is an owner intention, not an automatic retention control. If configuration/database access fails, backend actions return localized errors and the public portfolio remains available.
 
@@ -140,6 +140,6 @@ If the test-only variables are absent, either integration command reports a skip
 - `submission.json`: required release metadata; fill from actual release before tagging `v1.0`
 
 ## Status and acceptance
-The Iteration 2 candidate is implemented but is not a claim that all 25 acceptance criteria have been fully verified. Source, locale, accessibility interaction, and local HTTP checks have been run during implementation; MySQL-backed positive authentication/contact flows, cross-browser testing, hosted HTTPS behavior, and deployment remain unverified. No teacher approval or independent user testing is claimed. Use the canonical criteria in `docs/requirements.csv` and record only actually executed checks in project evidence. See `AGENTS.md` for technical conventions.
+The deployed release candidate is implemented but is not a claim that all 25 acceptance criteria have been fully verified. Source, locale, accessibility interaction, and local HTTP checks have been run during implementation; Positive MySQL and cross-browser flows passed locally, and hosted login/contact persistence were student-verified. Hosted cookie flags passed; redirect behavior, raw production headers, full hosted route/device matrix, remaining failure paths and independent feedback are not fully verified. No teacher approval or independent user testing is claimed. Use the canonical criteria in `docs/requirements.csv` and record only actually executed checks in project evidence. See `AGENTS.md` for technical conventions.
 
 > This repository is public. Never commit passwords, tokens, test logins, private data, runtime configuration or protected content. All public URLs and hosting platforms must use HTTPS. The allowed group values in submission.json are `Tue, 13 - 16`, `Tue, 16 - 19`, `Thu, 14 - 17`.

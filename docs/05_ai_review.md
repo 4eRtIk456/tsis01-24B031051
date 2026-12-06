@@ -30,8 +30,8 @@ Reviewed the PHP routes, PDO handling, prepared statements, escaping, CSRF/sessi
 
 | ID | Decision | Implementation status | Verification evidence |
 | --- | --- | --- | --- |
-| R-01 | Accepted. Complete known metadata and defer deployed values. | Completed known metadata in `submission.json`; site URL/release verification remain deferred. | JSON validation and review of `submission.json`. |
-| R-02 | Accepted. HTTPS and secure-cookie verification are T8 release checks; do not modify implementation without hosted evidence. | Documentation/checklist preparation only; not deployed. | `docs/06_deployment.md` T8 procedure; no hosted test claimed. |
+| R-01 | Accepted. Complete known metadata and defer deployed values. | Completed known metadata in `submission.json`; site URL recorded; final tag/SHA pending. | JSON validation and review of `submission.json`. |
+| R-02 | Accepted. HTTPS and secure-cookie verification are T8 release checks; do not modify implementation without hosted evidence. | Deployed; hosted login/contact/logout and cookie flags observed; HTTP redirect and raw headers pending. | `docs/06_deployment.md`; `hosted-secure-cookies.png`; student-hosted verification. |
 | R-03 | Corrected. Use a manual owner-operated deletion procedure for contact rows older than 30 days. | Policy documentation pending final operational procedure; no scheduler or management page added. | No purge execution is claimed. Synthetic verification is documented for T8. |
 | R-04 | Accepted and deferred to T8. Retain `REMOTE_ADDR` until concrete host evidence exists. | No application change. | `src/includes/db.php` and T8 verification checklist. |
 | R-05 | Rejected as originally proposed. Preserve asset-specific notices and make npm package metadata private. | `package.json`/lock marked private; no project-wide license added. | JSON/lock review and unchanged `LICENSES.md`. |
@@ -40,11 +40,11 @@ Reviewed the PHP routes, PDO handling, prepared statements, escaping, CSRF/sessi
 ## Accepted recommendations
 
 1. R-01: complete verified metadata and defer deployment-dependent values.
-2. R-02: prepare and execute hosted HTTPS/cookie verification rather than changing code speculatively.
+2. R-02: hosted Secure/HttpOnly/SameSite attributes verified; separately confirm redirect and raw headers rather than changing code speculatively.
 3. R-04: retain `REMOTE_ADDR` and defer proxy handling until actual InfinityFree evidence.
 4. R-06: keep distinct evidence classifications.
 
-R-01 is not a claim that publication has occurred. R-02/R-04 are release-preparation decisions, not completed hosted fixes.
+R-01 now has a real public URL; final release SHA is pending. R-02/R-04 still require targeted host checks.
 
 ## Corrected recommendation
 
@@ -74,15 +74,15 @@ The T6 exchanges support retaining these historical accepted recommendations:
 - Isolated MySQL: 3 passed (8.1 seconds), student-executed.
 - Lighthouse local mobile emulation: Performance 85, Accessibility 100, Best Practices 100, SEO 100.
 - Independent human testing: pending.
-- Hosted HTTPS, cookies, database behavior and deployment: pending.
+- Hosted public site, login, contact persistence and throttling feedback observed; hosted cookie flags PASS; redirect, production headers and proxy verification pending.
 
 ## Remaining release risks
 
 1. AC-21 negative credential cases and AC-25 genuine insert-failure behavior need additional database evidence.
 2. AC-08/10/11/16 remain PARTIAL because complete authenticated localization, native cross-browser keyboard sequence and every motion edge were not exhaustively verified.
 3. Contact retention needs an operational manual procedure, but no automatic purge is claimed.
-4. Hosted proxy/IP behavior and production cookie/HSTS behavior remain unverified.
-5. `submission.json` public URL and release tag require real publication.
+4. Hosted proxy/IP behavior, HTTP redirect and HSTS/header behavior remain unverified; cookie flags passed.
+5. Public URL populated; final release tag and SHA pending.
 6. Repository license metadata remains asset-specific rather than a project-wide grant.
 
 ## Deployment-dependent actions
@@ -90,7 +90,20 @@ The T6 exchanges support retaining these historical accepted recommendations:
 - Create/verify InfinityFree account and HTTPS.
 - Upload only the contents of `src/`.
 - Create a separate MySQL database and import `database/schema.sql`.
-- Provide private runtime configuration outside `htdocs` when safely supported.
+- Prefer external configuration; actual hosted fallback and its limitations are documented in T8.
 - Provision a harmless demo account outside repository evidence.
-- Verify private routes/media, contact persistence, cookies and error handling on host.
+- Hosted login/contact/logout and cookie attributes observed; complete private-media delivery, redirect and remaining error-path verification.
 - Complete retention procedure and submission metadata.
+
+## Course review decision register (T7 decisions, T8 status)
+
+| ID | Suggestion | Decision | Reason | Evidence (commit, file, test) |
+| --- | --- | --- | --- | --- |
+| R-01 | Complete release metadata | Accepted | Real URLs must replace placeholders; tag after final commit | submission.json; docs/06_deployment.md |
+| R-02 | Verify HTTPS and production cookies | Accepted | Local HTTP does not establish production security | docs/06_deployment.md; hosted-verification.md; hosted-secure-cookies.png; flags PASS, redirect pending |
+| R-03 | Operational retention procedure | Corrected | Manual 30-day owner process rather than unsupported scheduler | docs/06_deployment.md; execution pending |
+| R-04 | Verify proxy/client identity | Accepted (deferred) | Avoid trusting unverified forwarded headers | src/includes/db.php; hosted throttling feedback; proxy check pending |
+| R-05 | General project license | Rejected as originally proposed | Asset rights differ; package is private | LICENSES.md; package.json |
+| R-06 | Separate evidence types | Accepted | Do not exaggerate test coverage | docs/04_testing.md; tests.csv; hosted-verification.md |
+
+T8 changes the config storage design as documented in DD-07; no further independent agent review of the deployment code is claimed.

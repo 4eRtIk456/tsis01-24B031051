@@ -40,3 +40,8 @@ coverage/
 *.log
 .DS_Store
 Thumbs.db
+
+# Hosted secrets (never track actual runtime configuration)
+private_config.php
+/src/_private/*
+!/src/_private/.htaccess

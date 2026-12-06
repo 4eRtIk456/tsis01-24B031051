@@ -1,4 +1,11 @@
-URL: https://
+URL: https://4ertik-portfolio.42web.io/
 Commit: v1.0
-Test credentials: see submission form / not required
+Test credentials: see submission form
 Known limitations:
+- Independent human usability feedback and teacher checkpoint approvals are not evidenced.
+- HTTP-to-HTTPS redirect, raw production headers, proxy identity, authenticated media delivery and full hosted locale/device matrix remain unverified; hosted cookie flags passed.
+- Local acceptance coverage is 19 PASS / 6 PARTIAL; database negative-account variants and genuine insert failure are pending.
+- InfinityFree runtime config is inside htdocs/_private, guarded by Require all denied and a PHP loader guard; it is excluded from Git. This is a hosting compromise, not outside-web-root storage.
+- Contact retention is manual; no automatic deletion or verified backup/recovery run.
+- Local Lighthouse mobile emulation only; hosted performance and complete WCAG conformance are not established.
+- Database-supplied demo text is not automatically translated; no email delivery.

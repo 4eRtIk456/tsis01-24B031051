@@ -27,7 +27,7 @@ Completed in the final isolated run:
 
 ## Hosting and people
 
-- Verify HTTPS, Secure session cookies, hosting security headers, actual custom 404 behavior, external-config protections, direct private-media authorization and database access on the InfinityFree target before enabling backend functionality.
+- Verify HTTP-to-HTTPS redirect, hosting security headers, hosted private-media authorization/delivery and complete locale/device matrix. Hosted cookie attributes passed and Sign out was confirmed; diagnostic cleanup was student-checked, but the remote listing was not independently inspected. Student already observed public page, login, contact persistence, throttling and harmless probe denial; configuration is a documented guarded in-web-root exception.
 - Run backup/recovery procedure and confirm retention/deletion operationally.
 - Obtain genuine independent human usability feedback using [manual-user-testing-checklist.md](./manual-user-testing-checklist.md). No user or teacher review is claimed.
 

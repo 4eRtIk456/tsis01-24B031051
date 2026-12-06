@@ -97,7 +97,7 @@ Use five JSON dictionaries with the same keys for page text, project story/contr
 | Portfolio text / approved images | Versioned public locales and assets | Public, approved T2 content only |
 | Language and theme | First-party cookie / browser localStorage | Non-identifying preference values; resettable |
 | Demo user | MySQL `users` (id, username, password_hash, active) | Pre-provisioned account only; `password_hash` / `password_verify`, no registration |
-| Login state / CSRF | PHP session | Server-side state; Secure, HttpOnly, SameSite=Lax session cookie on HTTPS; rotate ID after successful login; expire idle session after proposed 30 minutes |
+| Login state / CSRF | PHP session | Server-side state; Secure, HttpOnly, SameSite=Strict session cookie on HTTPS (final implementation and hosted observation; replaces the initial Lax proposal); rotate ID after successful login; expire idle session after proposed 30 minutes |
 | Restricted content | MySQL `demo_items` (id, title/body or locale keys, optional image BLOB, MIME type) | Owner provisions a benign demo item outside Git; `private.php` and `private-media.php` authorize every request; allow only safe image types if used; no real personal details |
 | Contact messages | MySQL `contact_messages` (id, optional name, reply_email, message, created_at) | Owner only through hosting database admin; demo account cannot access; proposed 30-day retention, manual owner deletion, no promise of automatic purge |
 | Abuse counters | MySQL `rate_limits` (action, key_hash, window_start, attempts) | Server-side bounded attempts using a keyed digest of request address / action and account where relevant; no raw addresses in application table; short retention, cleanup and review |
@@ -157,3 +157,7 @@ The design uses the course template, student-approved portrait and LWBF screensh
 - Confirm official English degree/school wording and review the five translations; verify approved profile and project links and any required asset attribution.
 - Verify InfinityFree PHP/MySQL, HTTPS, secure configuration location, custom 404 routing and session behavior. If any server feature cannot be made secure, do not expose it; document limitations.
 - Choose actual AI implementation tool (VS Code + GitHub Copilot recommended). Save the exact initial prompt and first usable output only when generated; do not present this design as implementation evidence.
+
+## T8 architecture addendum — DD-07
+
+The actual InfinityFree deployment retains local external configuration but uses a guarded `htdocs/_private/private_config.php` fallback because the tested outside-root upload attempts failed. The public repository carries only the denial rule; no real config. The PHP loader checks the expected `.htaccess`, canonical path and readability, and defines a loader guard. Direct harmless text/PHP probes returned 403 and PHP read the text probe internally; the student then verified login/contact on the host. The trade-off is that a web-server misconfiguration could expose secrets; this is not equivalent to external storage. Prefer outside-root storage when possible, disable backend if the deny rule cannot be verified, and record remaining production checks in T8.

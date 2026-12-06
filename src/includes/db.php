@@ -1,29 +1,65 @@
 <?php
 declare(strict_types=1);
 
+
 function runtime_config_path(): ?string
 {
     $configuredPath = getenv('PORTFOLIO_CONFIG');
-
-    if (!is_string($configuredPath) || trim($configuredPath) === '') {
-        return null;
-    }
-
-    $path = realpath($configuredPath);
     $publicRoot = realpath(__DIR__ . '/..');
 
-    if ($path === false || $publicRoot === false || !is_file($path)) {
+    if ($publicRoot === false) {
         return null;
     }
 
-    $publicPrefix = rtrim($publicRoot, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+    // InfinityFree hosting fallback.
+    if (!is_string($configuredPath)
+        || trim($configuredPath) === '') {
 
-    if (str_starts_with(strtolower($path), strtolower($publicPrefix))) {
+        if (in_array(PHP_SAPI, ['cli', 'cli-server', 'phpdbg'], true)
+            || basename($publicRoot) !== 'htdocs') {
+            return null;
+        }
+
+        $privateDir = $publicRoot . '/_private';
+        $candidate = $privateDir . '/private_config.php';
+
+        $protection = @file_get_contents(
+            $privateDir . '/.htaccess'
+        );
+
+        if ($protection === false
+            || trim($protection) !== 'Require all denied'
+            || @realpath($candidate) !== $candidate
+            || !is_file($candidate)
+            || !is_readable($candidate)) {
+            return null;
+        }
+
+        return $candidate;
+    }
+
+    // Original local configuration mechanism.
+    $path = realpath($configuredPath);
+
+    if ($path === false || !is_file($path)) {
+        return null;
+    }
+
+    $publicPrefix = rtrim(
+        $publicRoot,
+        DIRECTORY_SEPARATOR
+    ) . DIRECTORY_SEPARATOR;
+
+    if (str_starts_with(
+        strtolower($path),
+        strtolower($publicPrefix)
+    )) {
         return null;
     }
 
     return $path;
 }
+
 
 function backend_configured(): bool
 {
@@ -46,6 +82,10 @@ function load_runtime_config(): array
 
     if ($path === null) {
         throw new RuntimeException('Private database configuration is unavailable.');
+    }
+
+    if (!defined('PORTFOLIO_CONFIG_LOADER')) {
+        define('PORTFOLIO_CONFIG_LOADER', true);
     }
 
     $config = require $path;

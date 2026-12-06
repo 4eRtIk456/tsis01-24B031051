@@ -65,12 +65,16 @@ Status definitions: **PASS** means the specified behavior was directly exercised
 | NFR-02 | PARTIAL | Semantic landmarks, skip link, focus, forms, alternatives and representative contrast were exercised. No complete WCAG audit or independent keyboard review was performed. |
 | NFR-03 | PASS | Navigation and language-switch context are exercised on desktop/mobile emulation. |
 | NFR-04 | PARTIAL | Approved-link/content and asset checks passed; no exhaustive sensitive-data scan of every repository artifact was performed. |
-| NFR-05 | PARTIAL | Local headers, CSRF rejection, input validation and access denial passed. Final isolated evidence reports bounded login throttling and fixture cleanup passing. Production HTTPS/Secure cookies and a genuine insert-failure path remain untested. |
+| NFR-05 | PARTIAL | Local headers, CSRF rejection, input validation and access denial passed. Final isolated evidence reports bounded login throttling and fixture cleanup passing. Hosted login/throttling and config denial were observed; Hosted Secure/HttpOnly/SameSite flags passed; redirect, raw headers and genuine insert failure remain pending. |
 | NFR-06 | PASS | Local Lighthouse mobile-emulation audit scored Performance 85, exceeding the required 80; this is not hosted or physical-device performance evidence. |
 | NFR-07 | PARTIAL | Locale/marker and source-file separation checks passed; no full maintainability review was performed. |
-| NFR-08 | PARTIAL | Public tests passed in Chromium, Firefox and WebKit, with Chromium mobile emulation; physical devices, hosted locales and hosting are untested. |
-| NFR-09 | PARTIAL | Local 404, unavailable-backend and private-media fixture paths were checked; database backup/recovery and hosting behavior remain pending. |
+| NFR-08 | PARTIAL | Public tests passed in Chromium, Firefox and WebKit, with Chromium mobile emulation; physical devices, hosted public locale/menu/gallery checks are student-reported; full matrix and physical devices pending. |
+| NFR-09 | PARTIAL | Local 404, unavailable-backend and private-media fixture paths were checked; hosted public page and 404 were observed; backup/recovery and exhaustive failure checks pending. |
 | NFR-10 | PASS | Reduced-motion behavior and content visibility were tested in all browser projects. |
-| NFR-11 | PARTIAL | Cookie flags, unauthorized access and idle expiry were checked; final isolated evidence reports session rotation and logout passing. Production HTTPS/Secure-cookie behavior remains pending. |
+| NFR-11 | PARTIAL | Cookie flags, unauthorized access and idle expiry were checked; final isolated evidence reports session rotation and logout passing. Hosted Secure/HttpOnly/SameSite flags passed and Sign out was confirmed; HTTP redirect, raw headers and complete hosted session lifecycle remain unverified. |
 
 No whole-project acceptance claim is made. Full pending cases and safe setup conditions are in [pending-tests.md](./pending-tests.md) and [database-integration-results.md](./database-integration-results.md).
+
+## T8 supplement
+
+The T6 baseline remains 19 PASS / 6 PARTIAL. Hosted manual results add evidence for AC-01, AC-20, AC-22, AC-24 and public interaction checks; hosted cookie evidence is recorded under NFR-05 and NFR-11, which remain PARTIAL for the unverified security aspects. No partial AC is promoted merely from a broad checklist. See `../deployment/hosted-verification.md`.

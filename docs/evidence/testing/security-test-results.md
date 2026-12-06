@@ -17,3 +17,7 @@ These are bounded checks against the local development application only. No exte
 No successful or failed real database authentication was attempted. Login throttling, PDO injection behavior using a disposable DB, actual contact-row persistence/rejection, authenticated logout, private-media delivery from MySQL, DB exception handling after a connection, database permission scoping, HTTPS, HSTS and production Secure cookies remain pending. This test suite is not a penetration test or a complete vulnerability audit.
 
 The repository static checks are not a secret scanner. Private configuration values and credentials were not opened, copied or recorded. See the [database test boundary](./database-integration-results.md) and [pending register](./pending-tests.md).
+
+## T8 hosted cookie supplement
+
+On 2026-12-06, the student provided Chrome DevTools evidence of Secure, HttpOnly and SameSite=Strict on PHPSESSID, and Secure, HttpOnly and SameSite=Lax on portfolio_language. Both have Path=/. Sign out was confirmed separately. The screenshot is cropped and redacted at `docs/evidence/deployment/hosted-secure-cookies.png`. These are hosted manual observations, not part of the historical local run above. HTTP redirect, raw production headers and proxy behavior remain pending.

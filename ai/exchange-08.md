@@ -1031,6 +1031,14 @@ Do not propose additional design improvements.
 Complete the focused T7 review, reconcile the verified T6 evidence, document the student decisions, and prepare the T8 handoff.
 ## Complete response
 
+**Verbatim final response supplied by the student (tool trace not reproduced here):**
+
+**Task completed:**
+
+Reconciled T6 browser, PHP, MySQL and Lighthouse evidence; finalized T7 findings and student decisions; completed known submission/package metadata; added the T8 handoff and AI exchange 08; validated static checks and JSON evidence.
+
+**Previously compiled summary (not the verbatim response):**
+
 The T7 reconciliation updated final testing registers and the AI review without applying application changes, committing, pushing, deploying or creating a release tag.
 
 - Public browser: 128 passed, 0 failed, 0 skipped, 0 flaky.
@@ -1042,3 +1050,12 @@ The T7 reconciliation updated final testing registers and the AI review without 
 - R-01 accepted, R-02 accepted, R-03 corrected, R-04 accepted/deferred, R-05 rejected as proposed, R-06 accepted.
 
 Known metadata was completed in submission.json and package metadata was made private. Deployment URLs, hosted verification and operational retention evidence remain pending.
+
+## Output used
+T6 reconciliation, T7 decision register, submission/package metadata, deployment handoff.
+## Problems found
+The archived exchange contains a repeated prompt block and a compiled response summary; the verbatim final response is identified separately. Full tool trace needs verification against the original Copilot session.
+## Changes made
+Added missing evaluation headings and labeled the distinction between the original final message and the compiled summary. T8 reconciliation is separate from this historical exchange.
+## Verification sources
+docs/05_ai_review.md; docs/04_testing.md; docs/evidence/testing/lighthouse-results.md; original student-supplied T7 response.

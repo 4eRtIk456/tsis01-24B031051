@@ -1,20 +1,13 @@
 # Supervision checkpoints
 
-## 01 Requirements
+No teacher signature, approval or meeting is evidenced. The following are student project milestones, not fabricated supervision sessions.
 
-## 02 Design
-
-## 03 Prototype
-
-## 04 Quality
-
-## 05 Launch
-
-## 06 T7 review
-
-T7 independent review and T6 evidence reconciliation are complete. The local evidence is accepted separately from hosted, independent-human and release claims.
-
-## 07 T8 deployment handoff
-
-Deployment remains pending. Use `docs/06_deployment.md` as the prioritized host checklist and do not enable backend features until private configuration and HTTPS are verified.
-
+| Checkpoint | Evidence of work completed | Supervision status |
+| --- | --- | --- |
+| 01 Requirements | T1 baseline and canonical CSV | Teacher approval not recorded |
+| 02 Design | Editable UML, sitemap and wireframes; T2 permissions | Teacher approval not recorded |
+| 03 Prototype | Initial prompt and first-output archive/screenshots | Teacher approval not recorded |
+| 04 Quality | T6 browser, PHP, MySQL and Lighthouse results | Independent human feedback pending |
+| 05 Launch | 2026-12-06 InfinityFree public site; hosted login/contact/logout and cookie flags verified by student | Teacher approval not recorded |
+| 06 T7 review | Decisions R-01 through R-06 and verification evidence | Student decisions documented; no teacher approval |
+| 07 T8 deployment | Deployment procedure, tested config compromise and hosted observations | Final release SHA and submission pending |

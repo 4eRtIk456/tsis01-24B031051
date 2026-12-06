@@ -1,2 +1,5 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/4eRtIk456/tsis01-24B031051
+Vibe platform: GitHub Copilot (VS Code Agent)
+Vibe platform project: https://github.com/4eRtIk456/tsis01-24B031051
+The repository contains the Copilot-generated project; no separate public Copilot project URL exists.
+Release: v1.0 (create after final review and commit).
