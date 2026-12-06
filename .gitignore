@@ -9,6 +9,9 @@ config.local.php
 /config/config.local.php
 /config/config.provision.php
 /config/*.local.php
+/config/config.test.php
+/config/config.integration.php
+/config/config.provision.test.php
 *.pem
 *.key
 *.p12
@@ -30,6 +33,9 @@ node_modules/
 vendor/
 playwright-report/
 test-results/
+playwright/.auth/
+.playwright/
+**/storageState*.json
 coverage/
 *.log
 .DS_Store

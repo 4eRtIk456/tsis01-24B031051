@@ -1,0 +1,36 @@
+{
+  "name": "tsis01-031051",
+  "version": "1.0.0",
+  "description": "- Alina Kim - Kazakh-British Technical University (KBTU) - Group: Tue, 13 - 16 (verify against course roster)",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:public": "playwright test --grep public",
+    "test:integration": "node tests/run-integration.js",
+    "test:integration:rate-limit": "node tests/run-integration.js --rate-limit-only",
+    "test:chromium": "playwright test --project=chromium-desktop --project=chromium-mobile",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report playwright-report",
+    "test:php": "php tests/private_media_test.php && php tests/session_expiry_test.php",
+    "test:static": "node tests/static-checks.js",
+    "test:browser-info": "node tests/browser-versions.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/4eRtIk456/tsis01-24B031051.git"
+  },
+  "keywords": [],
+  "author": "",
+  "private": true,
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/4eRtIk456/tsis01-24B031051/issues"
+  },
+  "homepage": "https://github.com/4eRtIk456/tsis01-24B031051#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

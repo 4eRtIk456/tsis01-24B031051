@@ -45,7 +45,7 @@ if ($extension === 'php' && in_array($routeName, $allowedRoutes, true)) {
     return false;
 }
 
-if (in_array($extension, ['css', 'js', 'svg', 'webp'], true)) {
+if (in_array($extension, ['css', 'js', 'svg', 'webp', 'woff2'], true)) {
     return false;
 }
 

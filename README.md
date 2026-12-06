@@ -12,9 +12,9 @@
 - Featured team project: https://github.com/4eRtIk456/LWBF
 
 ## Scope and implementation status
-This repository contains the Iteration 1 baseline plus an uncommitted Iteration 2 implementation candidate. The public portfolio is server-rendered PHP with semantic HTML, plain CSS, progressive JavaScript and five JSON locales (`kk`, `ru`, `en`, `ja`, `ko`). It uses the approved portrait and four LWBF screenshots, the student-confirmed Phoebe/Ivy story and contribution areas, and only the approved GitHub, GitLab, Steam and LWBF links.
+This repository preserves the Iteration 1 baseline and contains the implemented Iteration 2 portfolio. The implementation is represented in Git history; the T6 QA suite and its documentation are the current uncommitted work. The public portfolio is server-rendered PHP with semantic HTML, plain CSS, progressive JavaScript and five JSON locales (`kk`, `ru`, `en`, `ja`, `ko`). It uses the approved portrait and four LWBF screenshots, the student-confirmed Phoebe/Ivy story and contribution areas, and only the approved GitHub, GitLab, Steam and LWBF links.
 
-The candidate includes theme preferences, project filters/details/gallery, localized login/private/logout/error routes and a PDO/MySQL contact handler. Authentication and message storage are real server-side features only when a private runtime configuration and database are available; the repository contains no seeded account, credentials or message. No MySQL-backed positive test, formal acceptance suite, teacher approval, hosted deployment or HTTPS behavior is claimed here. `docs/requirements.csv` remains the canonical requirement source; record tests only after actually running them. See the iteration prompt in `docs/evidence/iteration-02-prompt.md`.
+The implementation includes theme preferences, project filters/details/gallery, localized login/private/logout/error routes and a PDO/MySQL contact handler. Authentication and message storage are real server-side features only when a private runtime configuration and database are available; the repository contains no seeded account, credentials or message. `docs/requirements.csv` remains the canonical requirement source. The final public browser regression passed 128 tests with zero failures/skips/flakes across Chromium desktop/mobile emulation, Firefox and WebKit. The corrected isolated MySQL suite passed in `portfolio_test`: 3 passed (8.1 seconds), covering authentication/session rotation/protected media/logout, contact persistence/fixture cleanup and login throttling. A local Lighthouse mobile-emulation audit scored Performance 85 and Accessibility/Best Practices/SEO 100. The original failed rate-limit run remains preserved. Hosted HTTPS, hosted database behavior, independent human testing and deployment remain unverified. The current T6/T7 records are in `docs/04_testing.md`, `docs/05_ai_review.md` and `docs/evidence/testing/`; no teacher approval or hosted deployment is claimed.
 
 The security policy blocks inline scripts. It permits inline style attributes because progressive JavaScript updates CSS custom properties for the reading-progress and parallax effects; no third-party script or style assets are loaded.
 
@@ -84,9 +84,48 @@ Do not install or enable a database service unless you choose to. Use a disposab
 
 The backend has no registration or public message-read endpoint. No email is sent. Contact messages are stored only after a successful insert; manual 30-day deletion is an owner intention, not an automatic retention control. If configuration/database access fails, backend actions return localized errors and the public portfolio remains available.
 
-## Initial local checks
+## Automated testing
 
-Run PHP syntax checks with `Get-ChildItem src -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }`, JavaScript syntax with `node --check src\js\main.js` if Node is installed, and `git diff --check`. Validate every locale JSON file and key parity before treating the candidate as ready. Record only commands actually run and observed results in project evidence; no results should be fabricated or entered in `docs/tests.csv`.
+Install the locked development dependencies with `npm ci` when needed. From the repository root, run:
+
+```powershell
+npm test                    # Chromium, Firefox, WebKit and 375px Chromium emulation
+npm run test:public         # public, non-mutating browser checks only
+npm run test:chromium       # Chromium desktop and mobile emulation
+npm run test:php            # private-media and session-expiry PHP regressions
+npm run test:static         # locales, canonical IDs, markers, assets and CSV shape
+npm run test:browser-info   # launch installed engines and report their versions
+npm run test:integration:rate-limit # guarded rate-limit test only
+npm run test:integration    # all three guarded MySQL tests, sequentially
+npm run test:report         # open the last local Playwright report
+```
+
+The browser suite starts PHP's development server on `127.0.0.1:8173` with backend configuration explicitly disabled. It does not use or connect to a configured student database. If that port is occupied, stop only a process you started yourself or set `PLAYWRIGHT_BASE_URL` to another free loopback port.
+
+Database-backed tests are opt-in. They refuse to proceed unless `PORTFOLIO_TEST_CONFIG` points outside both `src/` and the repository, the connected database name is exactly `portfolio_test`, the database user is not MySQL `root`, the required schema exists, and the test database has no pre-existing rate-limit rows. Provide only a disposable test account via `PORTFOLIO_TEST_USERNAME` and `PORTFOLIO_TEST_PASSWORD`; never use production or the student's existing database/account. The integration suite inserts uniquely tagged synthetic items and messages, cleans only the test-owned rate-limit identities it uses, and verifies its fixtures and rate-limit rows are removed. Use a separate least-privilege app account and provisioning account, and do not run other clients against `portfolio_test` concurrently.
+
+On Windows, keep configuration files outside the repository and web root (for example under `%LOCALAPPDATA%\4ertik-tests`). Copy the example config files there and point their DSNs only to the disposable test database. Use `tools/provision_demo_user.php` with a separate test-only provisioning config. To supply the login at runtime without putting the password in shell history or arguments:
+
+```powershell
+$env:PORTFOLIO_TEST_CONFIG = Join-Path $env:LOCALAPPDATA '4ertik-tests\app-test.php'
+$env:PORTFOLIO_TEST_USERNAME = Read-Host 'Disposable test username'
+$secure = Read-Host 'Disposable test password' -AsSecureString
+$pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+try {
+    $env:PORTFOLIO_TEST_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer)
+    npm run test:integration:rate-limit
+    if ($LASTEXITCODE -ne 0) { throw 'The isolated rate-limit test failed or was blocked.' }
+    npm run test:integration
+} finally {
+    Remove-Item Env:PORTFOLIO_TEST_PASSWORD -ErrorAction SilentlyContinue
+    Remove-Item Env:PORTFOLIO_TEST_USERNAME -ErrorAction SilentlyContinue
+    Remove-Item Env:PORTFOLIO_TEST_CONFIG -ErrorAction SilentlyContinue
+    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($pointer)
+    $secure.Dispose()
+}
+```
+
+If the test-only variables are absent, either integration command reports a skip and does not connect to MySQL. The rate-limit command runs that scenario by itself after the guarded preflight verifies `portfolio_test`; the full integration command then runs all three scenarios sequentially. Do not copy any existing local runtime config or use the known student database. Test output, browser reports and potential authentication state are ignored by Git; do not add them to public evidence.
 
 ## Repository map
 - `src/`: deployable website files and approved public assets

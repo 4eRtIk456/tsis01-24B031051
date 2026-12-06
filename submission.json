@@ -1,17 +1,25 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
+  "student_id": "24B031051",
+  "full_name": "Alina Kim",
+  "group": "Tue, 13 - 16",
   "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "repo_url": "https://github.com/4eRtIk456/tsis01-24B031051",
   "release_tag": "v1.0",
-  "vibe_platform": "",
+  "vibe_platform": "GitHub Copilot",
   "vibe_project_url": "",
   "languages": [
     "kk",
     "ru",
-    "en"
+    "en",
+    "ja",
+    "ko"
   ],
-  "has_auth": false,
-  "known_limitations": []
+  "has_auth": true,
+  "known_limitations": [
+    "Hosted HTTPS and production cookies remain unverified.",
+    "InfinityFree deployment and hosted database behavior remain unverified.",
+    "Independent human usability testing remains pending.",
+    "Lighthouse result is local mobile-emulation evidence only.",
+    "Hosted contact retention deletion is documented as a manual owner procedure and is not yet operationally verified."
+  ]
 }
